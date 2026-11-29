@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PunchQuote Terms</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; color: #111315; background: #f5f5f3; }
+    main { background: #fff; padding: 1.5rem 1.35rem 2rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.75rem; }
+    a { color: #9a3412; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { border-top: 1px solid #e4e4e0; text-align: left; vertical-align: top; padding: 0.55rem 0.4rem; }
+    .note { background: #f5f5f3; padding: 0.8rem 1rem; }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="../">PunchQuote</a> · <a href="../privacy/">Privacy</a></p>
+  <h1>Terms</h1>
+  <p>This page restates product and purchase rules already written in the PunchQuote design document and prototype document, version v2.16 (2026-11-27, Asia/Shanghai). It does not add a license grant, warranty, liability limit, governing law, or refund promise, because those documents do not state them.</p>
+  <p>Prices shown in the app are the localized prices read from StoreKit 2. The shelf prices written in the documents are below.</p>
+
+  <h2>What the app is</h2>
+  <p>PunchQuote is an on-site tool for turning job-site photos and a spoken walkthrough into a numbered punch list and a quote PDF that uses the contractor’s own price book. The English line in the documents is <q>Snap. Speak. Send the Quote PDF.</q></p>
+  <p>The documents state that PunchQuote is not Procore, Fieldwire, Jobber, Housecall Pro, ServiceTitan, or a licensed home-inspection compliance report. They also state these boundaries: no QuickBooks or Jobber connection, no image damage recognition, and no guessing of unit prices.</p>
+  <p>A download can create a project, take photos, mark them up, organize speech, apply a price book, and export one free PDF per month without registering and without adding a card. There is no account system in v1.</p>
+  <p>Quote amounts come only from the user’s own price book plus confirmation on the device. The documents state that AI does not invent a market price, and that the model must not invent defects, measurements, or prices that were not spoken.</p>
+
+  <h2>Free and Pro</h2>
+  <p>Pro in the documents is <strong>$12.99 per month</strong> or <strong>$89.99 per year with a 7-day free trial</strong>. There is no countdown, no fake scarcity, and no lifetime purchase.</p>
+  <p>When the yearly plan is selected, the paywall shows: <q>Free for 7 days, then {Localized Annual Price}/year starting {Exact Trial End Date}. Cancel anytime in iOS Settings.</q> The example line in the documents is <q>7 days free, then $89.99/year on Dec 4, 2026. Cancel anytime in Settings.</q></p>
+  <p>The paywall keeps <q>Restore Purchases</q>, <q>Terms</q>, and <q>Privacy</q>. Settings shows the StoreKit 2 subscription state and offers <q>Manage Subscription</q> and <q>Restore Purchases</q>.</p>
+  <p>The server does not trust an <code>isPro</code> flag sent by the app. Pro access is checked from the Apple-signed StoreKit 2 transaction. If Apple reports a refund, revocation, or expiry, the documents state that the server drops that subscription back to free.</p>
+
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Free</th><th>Pro</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Projects</td><td>Unlimited, stored on the device</td><td>Unlimited, stored on the device</td></tr>
+      <tr><td>Full PDF export</td><td>1 complete PDF per UTC calendar month. Counted only after a share or save finishes. Cancel does not count. Re-export of the same project within 14 days does not count again. The reset time is shown in the device time zone.</td><td>Unlimited PDF export</td></tr>
+      <tr><td>Watermark and header</td><td>Footer text <q>Created with PunchQuote</q>, plus a text company name</td><td>No watermark. A custom company logo can be uploaded.</td></tr>
+      <tr><td>Photos per item</td><td>1, with markup</td><td>Up to 4 (Issue / Detail / Before / After)</td></tr>
+      <tr><td>Price book</td><td>5 read-only starter items, plus up to 5 items you add</td><td>Unlimited items, plus CSV import</td></tr>
+      <tr><td>Speech</td><td>On-device recognition, unlimited</td><td>On-device, unlimited, plus Cloud Whisper with a per-device cap of 30 minutes per day</td></tr>
+      <tr><td>Online AI organize and polish</td><td>5 per UTC calendar month per device. After that, on-device speech, local splitting, editing, and local price-book matching stay available.</td><td>No monthly cap. A per-device cap of 60 organize calls per day. Pro is issued only after the server checks the StoreKit 2 signature.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>When a free PDF is counted</h2>
+  <p>Opening the PDF preview, changing filters or paper size, or opening the system share sheet or Save to Files does not use the free export. The free export is counted only when the share callback reports completed, with an activity type and no error, or when Save to Files returns success. Cancel, a missing activity, or an error leaves the monthly count unchanged. The sample project can be previewed and shared without using the free export. The documents’ example line is <q>1 free PDF export left · Resets Dec 1, 8:00 AM (only counted after a completed share or save).</q></p>
+
+  <h2>When a free AI call is counted</h2>
+  <p>Each device gets 5 online organize or polish calls per UTC calendar month. That includes <q>Organize with AI</q>, <q>Retry AI</q>, and a switch to <q>Client-Friendly</q> or <q>Formal</q>. <q>Direct</q> does not add a count. The documents’ example line is <q>4 of 5 free AI organizes left · Resets Dec 1, 8:00 AM. Local auto-split is always unlimited.</q></p>
+  <p>A call counts when the server has written a valid result. If the upstream request fails, or the user cancels while it is still pending and the server confirms that cancel, the documents state that nothing is charged. The failure line in the product is <q>AI request failed — nothing was charged.</q> A result that was already written can be fetched again within 24 hours without a second charge.</p>
+
+  <h2>Quote PDF terms are yours</h2>
+  <p>Settings has a Default Terms field and a quote validity in days. Those are printed only on a Quote + Punch List PDF, after the quote summary, and only when you fill them in. Empty terms are omitted. A validity of 0 or less omits the validity line. If you set a number of days above 0, the PDF prints <q>Quote valid for N days</q>. List Only PDFs do not print terms or a validity line. That block is your quote text. It is not this page.</p>
+
+  <p class="note">Source documents: PunchQuote design document and PunchQuote prototype document, v2.16, dated 2026-11-27 (Asia/Shanghai). No support email or postal address is stated in those documents, so none is added here.</p>
+</main>
+</body>
+</html>

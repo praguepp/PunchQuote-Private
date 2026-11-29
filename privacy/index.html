@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PunchQuote Privacy</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; color: #111315; background: #f5f5f3; }
+    main { background: #fff; padding: 1.5rem 1.35rem 2rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.75rem; }
+    a { color: #9a3412; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { border-top: 1px solid #e4e4e0; text-align: left; vertical-align: top; padding: 0.55rem 0.4rem; }
+    .note { background: #f5f5f3; padding: 0.8rem 1rem; }
+    code { font-size: 0.92em; }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="../">PunchQuote</a> · <a href="../terms/">Terms</a></p>
+  <h1>Privacy</h1>
+  <p>This page restates the privacy behavior already written in the PunchQuote design document (section 10, plus the offline and analytics sections) and the prototype document, version v2.16 (2026-11-27, Asia/Shanghai). It does not add a contact address, a sale-of-data statement, or any retention rule those documents do not already state.</p>
+  <p>PunchQuote v1 has no account login. The line shown in Settings is: <q>Data stays on this device. Switching phones won't transfer your projects.</q></p>
+
+  <h2>Data that stays on the device</h2>
+  <ul>
+    <li>Job-site photos, PencilKit markup, the company logo, the customer’s name, phone, and address, and price-book unit prices stay on the device. The documents state that these are not uploaded to any server, and that AI requests do not include the customer’s name, phone, address, or photos.</li>
+    <li>Default speech recognition runs on the device with Apple’s speech recognizer. The documents state that this audio is not sent over the network.</li>
+    <li>Photos, markup, audio, transcripts, items, and the price book are stored on the device. Photos, audio, and PDFs are files in the app sandbox, not database blobs.</li>
+    <li>v1 does not offer iCloud or multi-device sync. It also does not offer backup or cloud export of the project library, meaning projects, photos, drafts, the price book, and brand settings. Sending one quote PDF through the system share sheet or Save to Files is still available.</li>
+  </ul>
+
+  <h2>Data sent only when you use a cloud feature</h2>
+  <p>Cloud features are off unless you use them. The documents state that data is sent to Cloudflare Workers only in these cases:</p>
+  <ul>
+    <li>You tap <q>Organize with AI</q> (or retry or tone polish). The request sends the spoken transcript text plus price-book names and keywords. Polish sends each draft’s id and its text fields, and is limited to location, issue, and recommendation. The server returns a result and, in the privacy section, is described as not storing it.</li>
+    <li>The same design document also says a successful organize result is cached for 24 hours so the same request can be fetched again without a second charge, and that an optional acknowledge can clear that cache early. This page reports both statements and does not choose a new retention rule.</li>
+    <li>Pro users who turn on <q>Cloud Whisper</q> send that clip’s audio. The worker forwards it and then releases it from memory. The documents state that this audio is not stored.</li>
+    <li>Purchase checks send an App Attest credential and the Apple-signed transaction representation. The documents state that this is only for abuse prevention and entitlement checks, and that it does not include personal identity information.</li>
+  </ul>
+  <p>There is no advertising attribution SDK, no IDFA, and no App Tracking Transparency prompt.</p>
+
+  <h2>Permissions</h2>
+  <p>The first-run screens do not ask for permissions. Photo library reading permission is not requested. Choosing a photo uses the system picker, which gives the app only the photo you pick.</p>
+  <table>
+    <thead>
+      <tr><th>Permission</th><th>When it is asked</th><th>Text in the documents</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Photo library read (<code>NSPhotoLibraryUsageDescription</code>)</td><td>Not requested</td><td>The system picker is outside the app. It does not show a full-library read prompt.</td></tr>
+      <tr><td>Add to Photos (<code>NSPhotoLibraryAddUsageDescription</code>)</td><td>Only if you choose to save a copy back to Photos</td><td><q>Save a copy of your annotated site photos to your Photo Library when you choose.</q></td></tr>
+      <tr><td>Camera (<code>NSCameraUsageDescription</code>)</td><td>The first time you open the camera</td><td><q>Take job-site inspection photos to attach to your punch list and quote PDF.</q></td></tr>
+      <tr><td>Microphone (<code>NSMicrophoneUsageDescription</code>)</td><td>The first time you tap Dictate Note</td><td><q>Record voice walkthrough notes to transcribe into punch list items.</q></td></tr>
+      <tr><td>Speech recognition (<code>NSSpeechRecognitionUsageDescription</code>)</td><td>The first time on-device speech recognition starts</td><td><q>Convert your spoken site walkthrough into text on-device, even offline.</q></td></tr>
+    </tbody>
+  </table>
+
+  <h2>App Store privacy label</h2>
+  <p>The documents map the App Store privacy nutrition label as <strong>Data Not Linked to You</strong>:</p>
+  <ul>
+    <li>Product Interaction and Diagnostics, for anonymous product interaction and crash diagnostics.</li>
+    <li>Audio Data and Other User Content, only when you trigger cloud AI or Cloud Whisper, for app functionality, not linked to identity and not used for tracking.</li>
+    <li>Purchase History, from StoreKit.</li>
+  </ul>
+  <p>The privacy manifest declares the required-reason APIs named in the documents: UserDefaults (<code>CA92.1</code>), file timestamp (<code>C617.1</code>), and disk space (<code>E174.1</code>).</p>
+
+  <h2>Anonymous counts</h2>
+  <p>The documents limit analytics to anonymous funnel counts. They state that these counts do not include your text, audio, quote line amounts, or customer information. The named events are <code>onboarding_completed</code> / <code>skipped</code>, <code>project_created</code>, <code>photo_added</code>, <code>voice_transcribed</code>, <code>walkthrough_split</code>, <code>pdf_share_completed</code>, <code>paywall_viewed</code>, and <code>purchase_succeeded</code>.</p>
+
+  <p class="note">Source documents: PunchQuote design document and PunchQuote prototype document, v2.16, dated 2026-11-27 (Asia/Shanghai). No support email or postal address is stated in those documents, so none is added here.</p>
+</main>
+</body>
+</html>
