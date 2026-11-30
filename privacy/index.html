@@ -37,6 +37,7 @@
     <li>You tap <q>Organize with AI</q> (or retry or tone polish). The request sends the spoken transcript text plus price-book names and keywords. Polish sends each draft’s id and its text fields, and is limited to location, issue, and recommendation. The server returns a result and, in the privacy section, is described as not storing it.</li>
     <li>The same design document also says a successful organize result is cached for 24 hours so the same request can be fetched again without a second charge, and that an optional acknowledge can clear that cache early. This page reports both statements and does not choose a new retention rule.</li>
     <li>Pro users who turn on <q>Cloud Whisper</q> send that clip’s audio. The worker forwards it and then releases it from memory. The documents state that this audio is not stored.</li>
+    <li>Pro cloud transcription (Cloud Whisper) sends that clip’s audio through our server to a third-party AI model provider (OpenRouter) for transcription; the audio is not retained and is not used for training. Free use, offline use, and a failed cloud request still use on-device recognition, and the project stays on the device.</li>
     <li>Purchase checks send an App Attest credential and the Apple-signed transaction representation. The documents state that this is only for abuse prevention and entitlement checks, and that it does not include personal identity information.</li>
   </ul>
   <p>There is no advertising attribution SDK, no IDFA, and no App Tracking Transparency prompt.</p>
